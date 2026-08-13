@@ -7,9 +7,13 @@ Mobile/third-party API template with short-lived JWT access tokens, transactiona
 ```sh
 bun install
 cp .env.example .env
-# Fill JWT_SECRET in .env with a random value of at least 32 characters.
+# Set POSTGRES_PASSWORD and use the same value in DATABASE_URL.
+# Fill JWT_SECRET with a random value of at least 32 characters.
+docker compose up -d postgres
 bun run dev
 ```
+
+The local Bun process connects to the Compose PostgreSQL service at `localhost:5433`. To run the API in Compose as well, use `docker compose up --build`; Compose connects the API container to `postgres:5432` internally.
 
 Startup applies committed Drizzle migrations before listening. The service is available on `http://localhost:3001`, OpenAPI on `/openapi`, liveness on `/api/v1/health`, and database readiness on `/api/v1/health/ready`.
 
@@ -45,7 +49,7 @@ Migration `0007_worthless_zemo.sql` adds mandatory client ownership. Existing cl
 
 ## Docker Compose
 
-Set `POSTGRES_PASSWORD`, a random `JWT_SECRET` of at least 32 characters, and `DATABASE_URL` using the container hostname, for example `postgres://postgres:<password>@postgres:5432/elysia_api`, then run `docker compose up --build`.
+Set `POSTGRES_PASSWORD` and a random `JWT_SECRET` of at least 32 characters in `.env`, then run `docker compose up --build`. Compose constructs the container-internal database URL from `POSTGRES_PASSWORD`.
 
 ## Verification
 
