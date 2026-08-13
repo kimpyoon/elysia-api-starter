@@ -1,0 +1,2 @@
+ALTER TABLE "api_clients" ALTER COLUMN "client_secret_hash" SET DEFAULT 'api-key-auth';--> statement-breakpoint
+ALTER TABLE "api_clients" ADD COLUMN "created_at" timestamp with time zone DEFAULT now() NOT NULL;

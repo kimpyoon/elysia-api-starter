@@ -1,0 +1,1 @@
+ALTER TABLE "api_clients" ALTER COLUMN "client_secret_hash" DROP DEFAULT;

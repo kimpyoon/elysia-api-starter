@@ -1,0 +1,8 @@
+{
+  "name": "elysia-api-starter",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "bun --watch src/index.ts", "start": "bun src/index.ts", "typecheck": "tsc --noEmit", "test": "bun test", "test:integration": "bun test ./src/integration/auth.integration.ts", "db:generate": "drizzle-kit generate", "db:check": "drizzle-kit check", "bootstrap-admin": "bun src/cli/bootstrap-admin.ts" },
+  "dependencies": { "@elysiajs/cors": "latest", "@elysiajs/jwt": "latest", "@elysiajs/openapi": "latest", "drizzle-orm": "latest", "elysia": "latest", "pg": "latest", "pino": "latest", "zod": "latest" },
+  "devDependencies": { "@types/bun": "latest", "@types/pg": "latest", "drizzle-kit": "latest", "typescript": "latest" }
+}
